@@ -26,10 +26,10 @@ def output_path():
 
 
 def main():
-    path = output_path()
-    os.makedirs(os.path.dirname(path), exist_ok=True)
     assert 1 <= len(STORY) <= 200, "gate: 1 to 200 characters"
     assert STORY.count(".") == 1, "exactly one sentence"
+    path = output_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(STORY + "\n")
     print(STORY)
